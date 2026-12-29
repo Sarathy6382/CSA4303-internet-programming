@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internet Programming Lab Experiments</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="experiments.js" defer></script>
+  <script src="home.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">Internet Programming</p>
+      <h1>Lab experiments</h1>
+      <p>Simple browser demos for every project brief in the lab document.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="notice">
+      <strong>Front-end demos:</strong> records are saved in this browser only.
+      Sign-in and payment screens are examples, not real services.
+      The source document repeats question numbers 28 and 36; all 47 briefs are included in order.
+    </section>
+    <section>
+      <div class="section-heading">
+        <div>
+          <h2>Choose an experiment</h2>
+          <p>Open a project to try its sample form and record list.</p>
+        </div>
+        <label class="search-label">
+          Search experiments
+          <input id="experiment-search" type="search" placeholder="Try library, booking, store...">
+        </label>
+      </div>
+      <div id="experiment-list" class="experiment-grid"></div>
+      <p id="empty-state" class="empty-state" hidden>No experiments match your search.</p>
+    </section>
+  </main>
+  <footer class="wrap footer">Internet Programming Lab · Front-end practice projects</footer>
+</body>
+</html>

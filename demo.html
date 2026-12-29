@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experiment demo</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="experiments.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <header class="demo-header">
+    <div class="wrap">
+      <a href="./">← All experiments</a>
+      <h1 id="demo-title"></h1>
+      <p id="demo-summary"></p>
+    </div>
+  </header>
+  <main class="wrap demo-main">
+    <section class="panel">
+      <h2>Project outline</h2>
+      <p><strong>Users:</strong> <span id="demo-roles"></span></p>
+      <ul id="demo-features" class="feature-list"></ul>
+      <p class="muted">This front-end demo saves example records in this browser only.</p>
+    </section>
+    <section class="panel">
+      <h2 id="record-title"></h2>
+      <form id="record-form" class="demo-form"></form>
+      <hr>
+      <h2>Saved records</h2>
+      <div class="record-toolbar">
+        <label for="record-search">Search records</label>
+        <input id="record-search" type="search" placeholder="Type to filter">
+      </div>
+      <div id="record-list" class="record-list"></div>
+      <p id="record-empty" class="muted" hidden>No records yet. Add one above.</p>
+    </section>
+  </main>
+</body>
+</html>

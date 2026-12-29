@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Library</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Campus Library</h1>
+    <nav>
+      <a href="#books">Books</a>
+      <a href="#materials">Study material</a>
+      <a href="#my-books">My books</a>
+      <a href="#admin" id="admin-link" hidden>Admin</a>
+    </nav>
+    <span id="welcome"></span>
+    <a class="footer-link" href="../">All experiments</a>
+    <button id="login-button">Login</button>
+    <button id="logout-button" hidden>Log out</button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>Welcome to the library</h2>
+      <p>Search for books, borrow them, and find class materials.</p>
+      <a href="#books">Browse books</a>
+    </section>
+
+    <section id="books">
+      <h2>Books</h2>
+      <input id="search" type="search" placeholder="Search title, author, or subject">
+      <div id="book-list" class="grid"></div>
+    </section>
+
+    <section id="materials">
+      <h2>Study material</h2>
+      <label>Year
+        <select id="year-filter">
+          <option value="">All years</option>
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+        </select>
+      </label>
+      <label>Semester
+        <select id="semester-filter">
+          <option value="">All semesters</option>
+          <option>1</option><option>2</option>
+        </select>
+      </label>
+      <div id="material-list"></div>
+    </section>
+
+    <section id="my-books">
+      <h2>My borrowed books</h2>
+      <p id="fine-total"></p>
+      <div id="history">Log in to see your borrowed books.</div>
+    </section>
+
+    <section id="admin" hidden>
+      <h2>Librarian dashboard</h2>
+      <div class="grid">
+        <form id="issue-form" class="box">
+          <h3>Issue a book</h3>
+          <label>Student<select name="userId" required></select></label>
+          <label>Book<select name="bookId" required></select></label>
+          <button>Issue book</button>
+        </form>
+        <form id="book-form" class="box">
+          <h3>Add a book</h3>
+          <label>Title<input name="title" required></label>
+          <label>Author<input name="author" required></label>
+          <label>Subject<input name="category" required></label>
+          <label>Copies<input name="copies" type="number" min="1" value="1" required></label>
+          <button>Add book</button>
+        </form>
+        <form id="material-form" class="box">
+          <h3>Add study material</h3>
+          <label>Title<input name="title" required></label>
+          <label>Year<select name="year"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+          <label>Semester<select name="semester"><option>1</option><option>2</option></select></label>
+          <label>Link<input name="url" type="url" required></label>
+          <button>Add material</button>
+        </form>
+      </div>
+      <h3>Borrowed books</h3>
+      <div id="admin-loans"></div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact the library</h2>
+      <form id="contact-form" class="box">
+        <label>Name<input name="name" required></label>
+        <label>Email<input name="email" type="email" required></label>
+        <label>Message<textarea name="message" required></textarea></label>
+        <button>Send message</button>
+        <p id="contact-status"></p>
+      </form>
+      <p>library@campus.edu · Monday to Friday, 9 am–5 pm</p>
+    </section>
+  </main>
+
+  <footer>Campus Library · A student-made project</footer>
+
+  <dialog id="account-dialog">
+    <button class="close" data-close="account-dialog">×</button>
+    <div id="login-view">
+      <h2>Login</h2>
+      <form id="login-form">
+        <label>Email<input name="email" type="email" required></label>
+        <label>Password<input name="password" type="password" required></label>
+        <button>Login</button>
+      </form>
+      <p>New student? <button type="button" id="show-register">Register</button></p>
+      <small>Demo librarian: admin@library.local / admin123</small>
+    </div>
+    <div id="register-view" hidden>
+      <h2>Register</h2>
+      <form id="register-form">
+        <label>Name<input name="name" required></label>
+        <label>Email<input name="email" type="email" required></label>
+        <label>Password<input name="password" type="password" minlength="6" required></label>
+        <button>Create account</button>
+      </form>
+      <p>Already registered? <button type="button" id="show-login">Login</button></p>
+    </div>
+  </dialog>
+
+  <dialog id="book-dialog">
+    <button class="close" data-close="book-dialog">×</button>
+    <div id="book-details"></div>
+  </dialog>
+  <p id="message" class="message" role="status" aria-live="polite" hidden></p>
+</body>
+</html>
