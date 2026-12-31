@@ -12,7 +12,7 @@ python3 -m http.server 8000
 
 Then visit `http://localhost:8000`.
 
-Question 1 is the Campus Library page in `question-01/`. The other experiments use `demo.html?q=NUMBER` and share a small record form so the examples stay easy to read.
+Questions 1–6 have dedicated demos in `question-01/` through `question-06/`. The other experiments use `demo.html?q=NUMBER` and share a small record form so the examples stay easy to read.
 
 These are front-end practice demos. Sample records are stored in browser local storage. They do not provide secure accounts, server storage, email, or real payments.
 

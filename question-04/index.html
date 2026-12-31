@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Railway Reservation — plan your journey</title>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../booking.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="booking-page">
+  <header class="demo-header">
+    <div class="wrap">
+      <a href="../">← All experiments</a>
+      <h1>Railway Reservation</h1>
+      <p>Search trains, reserve a berth, and check your PNR.</p>
+    </div>
+  </header>
+  <main class="wrap booking-main">
+    <section class="booking-panel">
+      <p class="eyebrow">Question 4 · Train reservation</p>
+      <h2>Where are you headed?</h2>
+      <form id="search-form" class="booking-search">
+        <label>From<select name="from"><option>Chennai</option><option>Bengaluru</option><option>Coimbatore</option><option>Madurai</option></select></label>
+        <label>To<select name="to"><option>Bengaluru</option><option>Chennai</option><option>Coimbatore</option><option>Madurai</option></select></label>
+        <label>Journey date<input name="date" type="date" required></label>
+        <label>Class<select name="class"><option>Sleeper</option><option>AC 3 Tier</option><option>AC 2 Tier</option></select></label>
+        <button class="primary-button">Search trains</button>
+      </form>
+    </section>
+    <section class="booking-panel">
+      <h2>Available trains</h2>
+      <div id="train-list" class="booking-results"></div>
+      <p id="train-empty" class="muted" hidden>No trains found for this route and date.</p>
+    </section>
+    <section class="booking-panel">
+      <h2>PNR enquiry</h2>
+      <form id="pnr-form" class="booking-search">
+        <label>Enter PNR<input name="pnr" placeholder="e.g. TR123ABC" required></label>
+        <button class="primary-button">Check status</button>
+      </form>
+      <p id="pnr-result" class="notice-line" hidden></p>
+    </section>
+    <section class="booking-panel">
+      <h2>My reservations</h2>
+      <div id="reservation-list" class="booking-list"></div>
+      <p id="reservation-empty" class="muted">Confirmed reservations and their PNRs appear here.</p>
+    </section>
+    <section class="booking-panel">
+      <h2>Railway administration</h2>
+      <p class="muted">Add train schedules and update the sample seat inventory.</p>
+      <button id="admin-toggle" class="primary-button" type="button">Show admin form</button>
+      <form id="admin-form" class="admin-form admin-form-wrap" hidden>
+        <label>Train number<input name="number" required></label>
+        <label>Train name<input name="name" required></label>
+        <label>From<select name="from"><option>Chennai</option><option>Bengaluru</option><option>Coimbatore</option><option>Madurai</option></select></label>
+        <label>To<select name="to"><option>Bengaluru</option><option>Chennai</option><option>Coimbatore</option><option>Madurai</option></select></label>
+        <label>Departure<input name="departure" type="time" required></label>
+        <label>Arrival<input name="arrival" type="time" required></label>
+        <label>Sleeper fare<input name="sleeper" type="number" min="1" required></label>
+        <label>AC 3 Tier fare<input name="ac3" type="number" min="1" required></label>
+        <label>AC 2 Tier fare<input name="ac2" type="number" min="1" required></label>
+        <label>Seats per class<input name="seats" type="number" min="1" max="500" required></label>
+        <button class="primary-button">Add train</button>
+      </form>
+    </section>
+    <p class="notice-line">Practice demo only. PNRs and waitlist status are simulated; no live railway data or payments are connected.</p>
+  </main>
+  <dialog id="booking-dialog">
+    <button class="close" type="button" data-close>×</button>
+    <h2>Passenger details</h2>
+    <p id="selected-train"></p>
+    <form id="booking-form" class="booking-form">
+      <label>Passenger name<input name="name" required></label>
+      <label>Age<input name="age" type="number" min="1" max="120" required></label>
+      <label>Contact email<input name="email" type="email" required></label>
+      <button class="primary-button">Reserve ticket</button>
+    </form>
+  </dialog>
+  <p id="message" class="message" role="status" aria-live="polite" hidden></p>
+</body>
+</html>

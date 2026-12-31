@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find and book a thoughtful stay with Staywise.">
+  <title>Staywise — find your kind of stay</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Staywise home"><span class="brand-mark">s</span> staywise</a>
+    <nav aria-label="Main navigation">
+      <a href="#stays">Find a stay</a>
+      <a href="#about">Our story</a>
+      <a href="#guide">Travel guide</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="account-actions">
+      <a class="trip-link" href="#my-trips">My trips</a>
+      <span id="account-name" class="account-name" hidden></span>
+      <button id="account-button" class="button button-outline" type="button">Sign in</button>
+      <button id="logout-button" class="button button-outline" type="button" hidden>Log out</button>
+      <button id="admin-button" class="button button-dark" type="button" hidden>Admin</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">A little closer to somewhere wonderful</p>
+        <h1>Make room for<br>the good stuff.</h1>
+        <p>Find a stay that feels like part of the journey.</p>
+      </div>
+      <form id="search-form" class="search-panel">
+        <label>
+          <span>Where to?</span>
+          <input id="destination" name="destination" type="search" placeholder="City or hotel" autocomplete="off">
+        </label>
+        <label>
+          <span>Check in</span>
+          <input id="search-check-in" name="checkIn" type="date" required>
+        </label>
+        <label>
+          <span>Check out</span>
+          <input id="search-check-out" name="checkOut" type="date" required>
+        </label>
+        <label>
+          <span>Guests</span>
+          <select id="search-guests" name="guests">
+            <option value="1">1 guest</option>
+            <option value="2" selected>2 guests</option>
+            <option value="3">3 guests</option>
+            <option value="4">4 guests</option>
+          </select>
+        </label>
+        <button class="button button-primary search-button" type="submit">Find stays <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+
+    <section id="stays" class="section stays-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Handpicked for you</p>
+          <h2>Stays worth the trip</h2>
+          <p id="search-summary" class="muted">A few of our favorite places to land.</p>
+        </div>
+        <span class="stay-count"><span id="stay-count">0</span> stays</span>
+      </div>
+      <div id="hotel-grid" class="hotel-grid"></div>
+      <p id="no-stays" class="empty-state" hidden>No stays match those dates and guest count. Try changing your search.</p>
+    </section>
+
+    <section id="about" class="story-section">
+      <div class="story-image" role="img" aria-label="A calm hotel courtyard surrounded by greenery"></div>
+      <div class="story-copy">
+        <p class="eyebrow">Travel, more thoughtfully</p>
+        <h2>Good stays make good stories.</h2>
+        <p>We bring together welcoming places, local character, and the little details that make a trip feel your own. Browse with confidence, book in a few simple steps, and keep every reservation in one place.</p>
+        <a class="text-link" href="#guide">Get to know the neighborhood <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section id="my-trips" class="section dashboard-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Your account</p>
+          <h2>Your trips, all together</h2>
+          <p id="trip-message" class="muted">Sign in to view and manage your reservations.</p>
+        </div>
+      </div>
+      <div id="profile-area" hidden>
+        <form id="profile-form" class="profile-form">
+          <label>Your name<input name="name" required></label>
+          <label>Email address<input name="email" type="email" required></label>
+          <button class="button button-outline" type="submit">Update profile</button>
+        </form>
+      </div>
+      <div id="booking-list" class="booking-list"></div>
+    </section>
+
+    <section id="guide" class="section guide-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Before you go</p>
+          <h2>A few useful things</h2>
+        </div>
+      </div>
+      <div class="info-grid">
+        <article class="info-card">
+          <span class="info-icon" aria-hidden="true">⌖</span>
+          <h3>Find your way around</h3>
+          <p>Each stay is close to local food, favorite walks, and the places that make its neighborhood special. Ask your host for current recommendations.</p>
+        </article>
+        <article class="info-card">
+          <span class="info-icon" aria-hidden="true">↗</span>
+          <h3>Plans can change</h3>
+          <p>You can update or cancel your booking up to three days before arrival. After that, contact the property directly for help.</p>
+        </article>
+        <article class="info-card">
+          <span class="info-icon" aria-hidden="true">♡</span>
+          <h3>Stay in the know</h3>
+          <p>Your booking details and status are saved under My trips. This student demo does not send real email or payment confirmations.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="faq-section">
+      <div>
+        <p class="eyebrow">The small print</p>
+        <h2>Good to know</h2>
+      </div>
+      <details>
+        <summary>Can I change or cancel a booking?</summary>
+        <p>Guests can change or cancel up to three days before their check-in date. Administrators can update or cancel any booking.</p>
+      </details>
+      <details>
+        <summary>How do payments work?</summary>
+        <p>This is a front-end class project. It does not collect payment details or connect to a payment gateway; bookings are marked confirmed as a demonstration.</p>
+      </details>
+      <details>
+        <summary>What happens to my account information?</summary>
+        <p>Demo account and booking data is stored in this browser only. Do not use a real password or sensitive personal details.</p>
+      </details>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div>
+        <p class="eyebrow">We’re here to help</p>
+        <h2>Say hello.</h2>
+        <p>Questions about a stay or a neighborhood? Send us a note.</p>
+        <p class="contact-detail">hello@staywise.example<br>Every day, 9:00 am–6:00 pm</p>
+      </div>
+      <form id="contact-form" class="contact-form">
+        <label>Your name<input name="name" required></label>
+        <label>Email address<input name="email" type="email" required></label>
+        <label>Your message<textarea name="message" rows="4" required></textarea></label>
+        <button class="button button-primary" type="submit">Send a message <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+
+    <section id="admin-dashboard" class="section admin-section" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Staywise tools</p>
+          <h2>Property dashboard</h2>
+          <p class="muted">Update room availability and nightly rates, or manage reservations.</p>
+        </div>
+      </div>
+      <h3>Room inventory and prices</h3>
+      <div id="inventory-list" class="inventory-list"></div>
+      <h3>All reservations</h3>
+      <div id="admin-booking-list" class="admin-booking-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#home"><span class="brand-mark">s</span> staywise</a>
+    <p>Thoughtful stays for wherever you’re headed.</p>
+    <div><a href="#guide">Travel guide</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="../">All experiments</a></div>
+    <p id="privacy" class="footer-note">Demo only · No real payments, email, or secure server accounts.</p>
+  </footer>
+
+  <dialog id="account-dialog" class="modal">
+    <button class="modal-close" type="button" data-close="account-dialog" aria-label="Close">×</button>
+    <div class="modal-heading">
+      <p class="eyebrow">Welcome to Staywise</p>
+      <h2 id="account-title">Sign in</h2>
+      <p class="muted">Save your stays and keep your plans in one place.</p>
+    </div>
+    <form id="login-form" class="modal-form">
+      <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="button button-primary" type="submit">Sign in</button>
+    </form>
+    <form id="register-form" class="modal-form" hidden>
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+      <label>Password<input name="password" type="password" minlength="6" autocomplete="new-password" required></label>
+      <button class="button button-primary" type="submit">Create account</button>
+    </form>
+    <p id="account-switch" class="account-switch">New to Staywise? <button id="show-register" type="button" class="text-button">Create an account</button></p>
+    <p id="admin-hint" class="demo-hint">Demo admin: admin@staywise.local / admin123</p>
+  </dialog>
+
+  <dialog id="booking-dialog" class="modal">
+    <button class="modal-close" type="button" data-close="booking-dialog" aria-label="Close">×</button>
+    <div class="modal-heading">
+      <p class="eyebrow">Make it yours</p>
+      <h2>Complete your booking</h2>
+      <p id="booking-hotel" class="muted"></p>
+    </div>
+    <form id="booking-form" class="modal-form">
+      <label>Room type<select name="roomType" required></select></label>
+      <div class="form-row">
+        <label>Check in<input name="checkIn" type="date" required></label>
+        <label>Check out<input name="checkOut" type="date" required></label>
+      </div>
+      <label>Guests<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+      <label>Guest name<input name="guest" required></label>
+      <label>Email address<input name="email" type="email" required></label>
+      <p class="demo-hint">No payment details are collected. This demo simulates a confirmed reservation.</p>
+      <button class="button button-primary" type="submit">Confirm booking</button>
+    </form>
+  </dialog>
+
+  <dialog id="edit-booking-dialog" class="modal">
+    <button class="modal-close" type="button" data-close="edit-booking-dialog" aria-label="Close">×</button>
+    <div class="modal-heading">
+      <p class="eyebrow">Plans changed?</p>
+      <h2>Update your stay</h2>
+      <p id="edit-booking-hotel" class="muted"></p>
+    </div>
+    <form id="edit-booking-form" class="modal-form">
+      <label>Room type<select name="roomType" required></select></label>
+      <div class="form-row">
+        <label>Check in<input name="checkIn" type="date" required></label>
+        <label>Check out<input name="checkOut" type="date" required></label>
+      </div>
+      <label>Guests<select name="guests"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <p class="demo-hint">Changes are available up to three days before arrival.</p>
+      <button class="button button-primary" type="submit">Save changes</button>
+    </form>
+  </dialog>
+
+  <dialog id="details-dialog" class="modal details-modal">
+    <button class="modal-close" type="button" data-close="details-dialog" aria-label="Close">×</button>
+    <div id="hotel-details"></div>
+  </dialog>
+
+  <p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
+</body>
+</html>

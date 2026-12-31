@@ -1,0 +1,170 @@
+.booking-page {
+  --booking-ink: #1f2937;
+  --booking-muted: #64748b;
+  --booking-accent: #176b64;
+  color: var(--booking-ink);
+  background: #f4f7f5;
+}
+
+.booking-page .demo-header {
+  background: #143f3d;
+}
+
+.booking-page .demo-header a {
+  color: #d8eeea;
+}
+
+.booking-main {
+  display: grid;
+  gap: 20px;
+  padding: 26px 0 50px;
+}
+
+.booking-panel {
+  padding: 22px;
+  border: 1px solid #dbe5df;
+  border-radius: 10px;
+  background: white;
+}
+
+.booking-panel h2,
+.booking-panel h3 {
+  margin-top: 0;
+}
+
+.booking-search {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.booking-search label,
+.booking-form label,
+.admin-form label {
+  display: grid;
+  gap: 6px;
+  font-size: .9rem;
+  font-weight: bold;
+}
+
+.booking-results,
+.booking-list {
+  display: grid;
+  gap: 12px;
+}
+
+.trip-card,
+.ticket-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px;
+  border: 1px solid #dbe5df;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.trip-card h3,
+.ticket-card h3 {
+  margin: 0 0 6px;
+}
+
+.trip-card p,
+.ticket-card p {
+  margin: 4px 0;
+  color: var(--booking-muted);
+}
+
+.trip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  color: var(--booking-muted);
+  font-size: .9rem;
+}
+
+.booking-form {
+  display: grid;
+  gap: 12px;
+}
+
+.booking-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.booking-page .primary-button {
+  background: var(--booking-accent);
+}
+
+.booking-page .primary-button:hover {
+  background: #10514c;
+}
+
+.booking-page dialog {
+  width: min(480px, calc(100% - 36px));
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.booking-page dialog::backdrop {
+  background: #0f172a99;
+}
+
+.booking-page [hidden] {
+  display: none !important;
+}
+
+.booking-page .close {
+  float: right;
+}
+
+.admin-form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.admin-form-wrap {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #dbe5df;
+}
+
+.notice-line {
+  padding: 12px;
+  border-radius: 6px;
+  background: #edf5f2;
+  color: #436258;
+  font-size: .9rem;
+}
+
+@media (max-width: 800px) {
+  .booking-search {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .booking-search button {
+    min-height: 42px;
+  }
+
+  .admin-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .trip-card,
+  .ticket-card {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .booking-form .form-row {
+    grid-template-columns: 1fr;
+  }
+}

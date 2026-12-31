@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloudline — flight reservations</title>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../booking.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="booking-page">
+  <header class="demo-header">
+    <div class="wrap">
+      <a href="../">← All experiments</a>
+      <h1>Cloudline</h1>
+      <p>Find your next horizon.</p>
+    </div>
+  </header>
+  <main class="wrap booking-main">
+    <section class="booking-panel">
+      <p class="eyebrow">Question 5 · Flight reservation</p>
+      <h2>Where will you go next?</h2>
+      <form id="search-form" class="booking-search">
+        <label>From<select name="from"><option>Chennai</option><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option></select></label>
+        <label>To<select name="to"><option>Mumbai</option><option>Chennai</option><option>Delhi</option><option>Bengaluru</option></select></label>
+        <label>Departure date<input name="date" type="date" required></label>
+        <label>Cabin<select name="cabin"><option>Economy</option><option>Business</option></select></label>
+        <button class="primary-button">Search flights</button>
+      </form>
+    </section>
+    <section class="booking-panel">
+      <h2>Available flights</h2>
+      <div id="flight-list" class="booking-results"></div>
+      <p id="flight-empty" class="muted" hidden>No flights match your route and date.</p>
+    </section>
+    <section class="booking-panel">
+      <h2>My tickets</h2>
+      <div id="flight-bookings" class="booking-list"></div>
+      <p id="flight-empty-bookings" class="muted">Your reservations and e-ticket references appear here.</p>
+    </section>
+    <section class="booking-panel">
+      <h2>Travel notes</h2>
+      <div class="trip-meta"><span>✦ Simulated real-time seat availability</span><span>✦ Economy and Business cabins</span><span>✦ Confirmation reference and print-friendly ticket</span></div>
+    </section>
+    <section class="booking-panel">
+      <h2>Airline administration</h2>
+      <p class="muted">Add a flight schedule, cabin fares, and seat inventory.</p>
+      <button id="admin-toggle" class="primary-button" type="button">Show admin form</button>
+      <form id="admin-form" class="admin-form admin-form-wrap" hidden>
+        <label>Airline<input name="airline" required></label>
+        <label>Flight number<input name="number" required></label>
+        <label>From<select name="from"><option>Chennai</option><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option></select></label>
+        <label>To<select name="to"><option>Mumbai</option><option>Chennai</option><option>Delhi</option><option>Bengaluru</option></select></label>
+        <label>Departure<input name="depart" type="time" required></label>
+        <label>Arrival<input name="arrive" type="time" required></label>
+        <label>Economy fare<input name="economy" type="number" min="1" required></label>
+        <label>Business fare<input name="business" type="number" min="1" required></label>
+        <label>Seats per cabin<input name="seats" type="number" min="1" max="500" required></label>
+        <button class="primary-button">Add flight</button>
+      </form>
+    </section>
+    <p class="notice-line">Practice demo only. It does not connect to airlines, send email, or process payments. Do not enter real payment or identity details.</p>
+  </main>
+  <dialog id="booking-dialog">
+    <button class="close" type="button" data-close>×</button>
+    <h2>Passenger and seat</h2>
+    <p id="selected-flight"></p>
+    <form id="booking-form" class="booking-form">
+      <label>Passenger name<input name="name" required></label>
+      <label>Email<input name="email" type="email" required></label>
+      <label>Seat preference<select name="seat"><option>Window</option><option>Aisle</option><option>No preference</option></select></label>
+      <button class="primary-button">Confirm reservation</button>
+    </form>
+  </dialog>
+  <p id="message" class="message" role="status" aria-live="polite" hidden></p>
+</body>
+</html>

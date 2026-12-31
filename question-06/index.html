@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Butter & Bloom — cakes for every occasion</title>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="cake-page">
+  <header class="cake-header">
+    <a class="cake-brand" href="#home"><span aria-hidden="true">✿</span> butter & bloom</a>
+    <nav aria-label="Main navigation">
+      <a href="#cakes">Shop cakes</a>
+      <a href="#orders">My orders</a>
+      <a href="#about">Our kitchen</a>
+    </nav>
+    <div class="cake-actions">
+      <span id="user-label" hidden></span>
+      <button id="account-button" class="cake-button cake-light" type="button">Sign in</button>
+      <button id="logout-button" class="cake-button cake-light" type="button" hidden>Log out</button>
+      <button id="admin-button" class="cake-button cake-dark" type="button" hidden>Admin</button>
+      <a class="cart-jump" href="#cart">Cart <span id="cart-count">0</span></a>
+    </div>
+  </header>
+  <main id="home">
+    <section class="cake-hero">
+      <div class="cake-hero-copy">
+        <p class="cake-eyebrow">Made for your moments</p>
+        <h1>A little sweetness<br>goes a long way.</h1>
+        <p>Small-batch cakes, thoughtful details, and a reason to gather.</p>
+        <a class="cake-button cake-dark" href="#cakes">Find your cake <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <section id="cakes" class="cake-section">
+      <div class="cake-section-title">
+        <div><p class="cake-eyebrow">From our kitchen</p><h2>Pick a little joy</h2><p>Choose a flavor, size, and finishing touch.</p></div>
+        <div class="cake-filters">
+          <label>Search<input id="product-search" type="search" placeholder="Try chocolate"></label>
+          <label>Occasion<select id="category-filter"><option value="">All occasions</option><option>Birthday</option><option>Celebration</option><option>Everyday</option></select></label>
+        </div>
+      </div>
+      <div id="product-grid" class="product-grid"></div>
+      <p id="product-empty" class="cake-empty" hidden>No cakes found. Try another search.</p>
+    </section>
+    <section id="cart" class="cake-section cart-section">
+      <div class="cake-section-title">
+        <div><p class="cake-eyebrow">Your box</p><h2>Shopping cart</h2></div>
+      </div>
+      <div class="cart-layout">
+        <div id="cart-list" class="cart-list"></div>
+        <aside class="cart-summary">
+          <h3>Order summary</h3>
+          <p><span>Items</span><strong id="cart-subtotal">Rs. 0</strong></p>
+          <p><span>Delivery</span><strong>Free</strong></p>
+          <hr>
+          <p class="cart-total"><span>Total</span><strong id="cart-total">Rs. 0</strong></p>
+          <button id="checkout-button" class="cake-button cake-dark" type="button">Continue to checkout</button>
+          <small>No payment details are collected in this demo.</small>
+        </aside>
+      </div>
+      <p id="cart-empty" class="cake-empty">Your cart is waiting for something sweet.</p>
+    </section>
+    <section id="orders" class="cake-section order-section">
+      <div class="cake-section-title">
+        <div><p class="cake-eyebrow">The good stuff is on its way</p><h2>Track your orders</h2><p id="order-message">Sign in to see your order history.</p></div>
+      </div>
+      <div id="order-list" class="order-list"></div>
+    </section>
+    <section id="about" class="cake-about">
+      <p class="cake-eyebrow">Butter, bloom, repeat</p>
+      <h2>A neighborhood cake shop<br>with a little extra heart.</h2>
+      <p>We bake in small batches, use seasonal ingredients, and make every order feel like it was made just for you.</p>
+    </section>
+    <section id="admin-dashboard" class="cake-section admin-section" hidden>
+      <div class="cake-section-title"><div><p class="cake-eyebrow">Store management</p><h2>Bakery dashboard</h2></div></div>
+      <h3>Add a cake</h3>
+      <form id="product-form" class="admin-product-form">
+        <label>Cake name<input name="name" required></label>
+        <label>Category<select name="category"><option>Birthday</option><option>Celebration</option><option>Everyday</option></select></label>
+        <label>Price (Rs.)<input name="price" type="number" min="1" step="1" required></label>
+        <label>Available<input name="stock" type="number" min="0" step="1" required></label>
+        <button class="cake-button cake-dark">Add cake</button>
+      </form>
+      <div id="admin-product-list" class="admin-product-list"></div>
+      <h3>Manage orders</h3>
+      <div id="admin-order-list" class="order-list"></div>
+    </section>
+    <section class="cake-contact">
+      <div><p class="cake-eyebrow">Need a hand?</p><h2>Let’s make it special.</h2><p>For custom designs or a question about your order, write to hello@butterandbloom.example.</p></div>
+      <form id="contact-form"><label>Your name<input name="name" required></label><label>Email<input name="email" type="email" required></label><label>Message<textarea name="message" rows="3" required></textarea></label><button class="cake-button cake-dark">Send a note</button></form>
+    </section>
+  </main>
+  <footer class="cake-footer"><a class="cake-brand" href="#home">✿ butter & bloom</a><span>Freshly baked for the moments that matter.</span><a href="../">All experiments</a></footer>
+
+  <dialog id="account-dialog" class="cake-dialog">
+    <button class="cake-close" type="button" data-close="account-dialog" aria-label="Close">×</button>
+    <p class="cake-eyebrow">Butter & Bloom</p><h2 id="account-title">Sign in</h2>
+    <form id="login-form">
+      <label>Email<input name="email" type="email" required></label>
+      <label>Password<input name="password" type="password" required></label>
+      <button class="cake-button cake-dark">Sign in</button>
+    </form>
+    <form id="register-form" hidden>
+      <label>Your name<input name="name" required></label>
+      <label>Email<input name="email" type="email" required></label>
+      <label>Password<input name="password" type="password" minlength="6" required></label>
+      <button class="cake-button cake-dark">Create account</button>
+    </form>
+    <p id="account-switch"></p><small>Demo admin: admin@butter.local / admin123</small>
+  </dialog>
+  <dialog id="checkout-dialog" class="cake-dialog">
+    <button class="cake-close" type="button" data-close="checkout-dialog" aria-label="Close">×</button>
+    <p class="cake-eyebrow">Almost yours</p><h2>Delivery details</h2>
+    <form id="checkout-form">
+      <label>Recipient<input name="recipient" required></label>
+      <label>Email<input name="email" type="email" required></label>
+      <label>Delivery address<textarea name="address" rows="3" required></textarea></label>
+      <label>Delivery date<input name="date" type="date" required></label>
+      <p class="cake-note">This demo confirms your order without collecting payment details.</p>
+      <button class="cake-button cake-dark">Place order</button>
+    </form>
+  </dialog>
+  <p id="cake-message" class="cake-toast" role="status" aria-live="polite" hidden></p>
+</body>
+</html>

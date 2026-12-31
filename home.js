@@ -9,8 +9,9 @@ function renderExperiments(searchText = "") {
   );
 
   experimentList.innerHTML = matches.map((experiment) => {
-    const href = experiment.number === 1
-      ? "question-01/"
+    const dedicatedQuestion = experiment.number <= 6;
+    const href = dedicatedQuestion
+      ? `question-${String(experiment.number).padStart(2, "0")}/`
       : `demo.html?q=${experiment.number}`;
     const numberLabel = experiment.sourceNumber === String(experiment.number)
       ? `Question ${experiment.number}`
